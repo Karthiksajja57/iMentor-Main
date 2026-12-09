@@ -486,7 +486,33 @@ function AuthModal({ isOpen, onClose, initialViewIsLogin }) {
                                             <KeyRound className={inputIconClass} />
                                             <input type="password" name="password" className={inputFieldStyledClass} placeholder="Password" value={formData.password} onChange={handleChange} required disabled={loading} />
                                         </div>
-                                        <div className="text-right">
+                                        <div className="flex items-center justify-between text-xs">
+                                            <button
+                                                type="button"
+                                                onClick={async () => {
+                                                    const demoEmail = 'demo@imentor.ai';
+                                                    const demoPassword = 'DemoPassword123!';
+                                                    setFormData(prev => ({ ...prev, email: demoEmail, password: demoPassword }));
+                                                    setError('');
+                                                    setLoading(true);
+                                                    const toastId = toast.loading('Signing in to demo account...');
+                                                    try {
+                                                        const authDataResponse = await login({ email: demoEmail, password: demoPassword });
+                                                        toast.success('Signed in with Demo Account!', { id: toastId });
+                                                        onClose(authDataResponse);
+                                                    } catch (err) {
+                                                        const errorMessage = err.response?.data?.message || err.message;
+                                                        setError(errorMessage);
+                                                        toast.error(errorMessage, { id: toastId });
+                                                    } finally {
+                                                        setLoading(false);
+                                                    }
+                                                }}
+                                                className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors"
+                                                disabled={loading}
+                                            >
+                                                ⚡ One-Click Demo Login
+                                            </button>
                                             <button
                                                 type="button"
                                                 onClick={() => { setIsForgotPassword(true); setError(''); setForgotEmail(formData.email); }}

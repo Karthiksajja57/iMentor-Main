@@ -13,6 +13,22 @@
 
 ---
 
+## 🌐 Live Demo & Test Credentials
+
+- **Live Application:** [https://frontend-two-pink-72.vercel.app](https://frontend-two-pink-72.vercel.app)
+- **Backend API:** [https://imentor-backend.onrender.com](https://imentor-backend.onrender.com)
+
+### Instant Access
+- **Guest Mode:** You can ask questions directly on the landing page without logging in.
+- **Full App Demo Account** *(unlocks Socratic Tutor Mode, Skill Tree, Courses, Deep Research, and Study Plans)*:
+  - **Email:** `demo@imentor.ai`
+  - **Password:** `DemoPassword123!`
+  - *(Or click **Sign Up** and use verification code `123456` to create your own account.)*
+
+> *Note: The backend runs on Render's free tier, so the very first request after ~15 minutes of inactivity may take 30–50 seconds to cold-start.*
+
+---
+
 ## 🌟 Key Features
 
 ### 1. 🎓 Socratic Pedagogical Engine
@@ -112,8 +128,8 @@ iMentor-Main/
 
 ### 1. Clone & Set Up Environment
 ```bash
-git clone https://github.com/<your-username>/imentor-ai.git
-cd imentor-ai
+git clone https://github.com/Karthiksajja57/iMentor-Main.git
+cd iMentor-Main
 ```
 
 ### 2. Backend Setup
